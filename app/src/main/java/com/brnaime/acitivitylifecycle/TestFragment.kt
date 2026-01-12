@@ -11,9 +11,11 @@ import com.brnaime.acitivitylifecycle.databinding.FragmentTestBinding
 class TestFragment : Fragment() {
 
     private lateinit var binding: FragmentTestBinding
+    private var fragmentListener: TestFragmentListener? = null
 
     override fun onAttach(context: Context) {
         super.onAttach(context)
+        fragmentListener = context as TestFragmentListener
     }
 
 
@@ -28,11 +30,20 @@ class TestFragment : Fragment() {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
         binding.textViewTestFragment.text = "Test Fragment - onViewCreated() code!"
+        binding.buttonClearScreen.setOnClickListener {
+            fragmentListener?.clearActivityScreen()
+        }
+
     }
 
 
     override fun onDetach() {
         super.onDetach()
+        fragmentListener = null
+    }
+
+    interface TestFragmentListener{
+        fun clearActivityScreen()
     }
 
 

@@ -12,7 +12,7 @@ import androidx.core.view.WindowInsetsCompat
 import androidx.fragment.app.commit
 import com.brnaime.acitivitylifecycle.databinding.ActivityMainBinding
 
-class MainActivity : AppCompatActivity() {
+class MainActivity : AppCompatActivity(), TestFragment.TestFragmentListener {
 
     private lateinit var binding: ActivityMainBinding
     private val testFragment = TestFragment()
@@ -80,6 +80,11 @@ class MainActivity : AppCompatActivity() {
         dialog.show()
     }
 
+    override fun clearActivityScreen() {
+        binding.textViewMessagePreview.text = ""
+        binding.editTextMessage.setText("")
+        removeFragment()
+    }
 
 
 }
